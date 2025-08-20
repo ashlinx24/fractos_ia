@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🦴 FRACTOS.IA - Test Final</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f7fa;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 25px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        .section {
+            background: white;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-left: 5px solid #007bff;
+        }
+        .section h3 {
+            color: #343a40;
+            margin-top: 0;
+        }
+        button {
+            background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            margin: 8px 5px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,123,255,0.3);
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,123,255,0.4);
+        }
+        button:disabled {
+            background: #6c757d;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        .result {
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+        .success {
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            border: 2px solid #28a745;
+            color: #155724;
+        }
+        .error {
+            background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+            border: 2px solid #dc3545;
+            color: #721c24;
+        }
+        .warning {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+            border: 2px solid #ffc107;
+            color: #856404;
+        }
+        .info {
+            background: linear-gradient(135deg, #d1ecf1 0%, #bee5eb 100%);
+            border: 2px solid #17a2b8;
+            color: #0c5460;
+        }
+        .hueso-detectado {
+            background: linear-gradient(135deg, #e8f5e8 0%, #d1f2d1 100%);
+            border: 3px solid #28a745;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 15px;
+            text-align: center;
+        }
+        .hueso-title {
+            font-size: 28px;
+            font-weight: bold;
+            color: #155724;
+            margin-bottom: 15px;
+        }
+        .confianza {
+            font-size: 24px;
+            color: #0056b3;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            border: 3px solid #ddd;
+            border-radius: 12px;
+            margin: 15px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        pre {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            max-height: 400px;
+            overflow-y: auto;
+            font-size: 13px;
+            border: 1px solid #e9ecef;
+        }
+        input[type="file"] {
+            margin: 15px 0;
+            padding: 12px;
+            border: 2px dashed #007bff;
+            border-radius: 8px;
+            background: #f8f9ff;
+            width: 100%;
+            cursor: pointer;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        .tipos-hueso {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border: 1px solid #e9ecef;
+        }
+        .tipo-item {
+            display: inline-block;
+            background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+            color: white;
+            padding: 8px 15px;
+            margin: 5px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .upload-area {
+            border: 3px dashed #007bff;
+            padding: 30px;
+            text-align: center;
+            margin: 20px 0;
+            border-radius: 12px;
+            background: #f8f9ff;
+            transition: all 0.3s ease;
+        }
+        .upload-area:hover {
+            border-color: #0056b3;
+            background: #e7f3ff;
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #e9ecef;
+        }
+        .stat-number {
+            font-size: 24px;
+            font-weight: bold;
+            color: #007bff;
+        }
+        .stat-label {
+            color: #6c757d;
+            font-size: 14px;
+        }
+        details {
+            margin: 15px 0;
+        }
+        summary {
+            cursor: pointer;
+            font-weight: bold;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            border: 1px solid #e9ecef;
+        }
+        summary:hover {
+            background: #e9ecef;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🦴 FRACTOS.IA</h1>
+        <h2>Sistema de Detección de Tipos de Hueso</h2>
+        <p>Análisis de radiografías de extremidades con IA</p>
+    </div>
+
+    <div class="tipos-hueso">
+        <h4>🎯 Tipos de hueso que puede detectar:</h4>
+        <span class="tipo-item">🦴 hueso_femur</span>
+        <span class="tipo-item">🦴 hueso_tibia_y_perone</span>
+        <span class="tipo-item">🦴 hueso_humero</span>
+        <span class="tipo-item">🦴 hueso_radio_y_cubito</span>
+    </div>
+
+    <div class="section">
+        <h3>🔍 Test 1: Verificar Conexión con Workflow</h3>
+        <p>Probar que el workflow de Roboflow esté funcionando correctamente</p>
+        <button onclick="testWorkflow()" id="btn-test">📡 Test Conexión Workflow</button>
+        <div id="test-result"></div>
+    </div>
+
+    <div class="section">
+        <h3>🔬 Test 2: Debug Raw (Ver respuesta cruda)</h3>
+        <p>Subir imagen y ver la respuesta exacta del workflow</p>
+        <div class="upload-area">
+            <input type="file" id="debugFile" accept="image/*">
+            <button onclick="debugRaw()" id="btn-debug">🔍 Ver Respuesta Cruda</button>
+        </div>
+        <div id="debug-result"></div>
+    </div>
+
+    <div class="section">
+        <h3>🦴 Test 3: Detección Completa de Hueso</h3>
+        <p>Análisis completo con procesamiento de resultados</p>
+        <div class="upload-area">
+            <input type="file" id="detectionFile" accept="image/*">
+            <input type="text" id="pacienteId" placeholder="ID del Paciente (ej: pac001)" value="test-hueso-001">
+            <button onclick="deteccionCompleta()" id="btn-deteccion">🎯 Detectar Tipo de Hueso</button>
+        </div>
+        <div id="detection-result"></div>
+    </div>
+
+    <script>
+        async function testWorkflow() {
+            const resultDiv = document.getElementById('test-result');
+            const btn = document.getElementById('btn-test');
+            
+            resultDiv.innerHTML = '<div class="result warning">⏳ Probando conexión con workflow...</div>';
+            btn.disabled = true;
+            btn.textContent = '⏳ Conectando...';
+            
+            try {
+                const response = await fetch('http://127.0.0.1:8000/api/test-roboflow');
+                const resultado = await response.json();
+                
+                if (resultado.status.includes('FUNCIONANDO')) {
+                    resultDiv.innerHTML = `
+                        <div class="result success">
+                            <h4>${resultado.status}</h4>
+                            <p><strong>✅ Mensaje:</strong> ${resultado.mensaje}</p>
+                            <p><strong>🔗 URL usada:</strong> ${resultado.url_usada}</p>
+                            <p><strong>🖼️ Imagen de prueba:</strong> <a href="${resultado.imagen_test}" target="_blank">Ver imagen</a></p>
+                            
+                            <details>
+                                <summary>📊 Ver respuesta completa del workflow</summary>
+                                <pre>${JSON.stringify(resultado.resultado_completo, null, 2)}</pre>
+                            </details>
+                        </div>
+                    `;
+                } else {
+                    resultDiv.innerHTML = `
+                        <div class="result error">
+                            <h4>${resultado.status}</h4>
+                            <p><strong>❌ Error:</strong> ${resultado.error}</p>
+                            <p><strong>Mensaje:</strong> ${resultado.mensaje}</p>
+                        </div>
+                    `;
+                }
+                
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <div class="result error">
+                        <h4>❌ Error de conexión</h4>
+                        <p>${error.message}</p>
+                        <p><strong>Verifica:</strong> Que el servidor esté corriendo en localhost:8000</p>
+                    </div>
+                `;
+            } finally {
+                btn.disabled = false;
+                btn.textContent = '📡 Test Conexión Workflow';
+            }
+        }
+
+        async function debugRaw() {
+            const file = document.getElementById('debugFile').files[0];
+            const resultDiv = document.getElementById('debug-result');
+            const btn = document.getElementById('btn-debug');
+            
+            if (!file) {
+                resultDiv.innerHTML = '<div class="result error">❌ Por favor selecciona una imagen</div>';
+                return;
+            }
+            
+            resultDiv.innerHTML = '<div class="result warning">⏳ Subiendo imagen y obteniendo respuesta cruda...</div>';
+            btn.disabled = true;
+            btn.textContent = '⏳ Procesando...';
+            
+            try {
+                const formData = new FormData();
+                formData.append('file', file);
+                
+                const response = await fetch('http://127.0.0.1:8000/api/debug-workflow', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const resultado = await response.json();
+                
+                if (response.ok) {
+                    resultDiv.innerHTML = `
+                        <div class="result success">
+                            <h4>🔍 Respuesta Cruda del Workflow</h4>
+                            <p><strong>Imagen subida:</strong> <a href="${resultado.imagen_url}" target="_blank">Ver imagen</a></p>
+                            <p><strong>Workflow URL:</strong> ${resultado.workflow_url}</p>
+                            
+                            <img src="${resultado.imagen_url}" alt="Imagen subida">
+                            
+                            <h4>📊 Respuesta completa del workflow:</h4>
+                            <pre>${JSON.stringify(resultado.resultado_crudo, null, 2)}</pre>
+                        </div>
+                    `;
+                } else {
+                    throw new Error(resultado.detail || 'Error desconocido');
+                }
+                
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <div class="result error">
+                        <h4>❌ Error</h4>
+                        <p>${error.message}</p>
+                    </div>
+                `;
+            } finally {
+                btn.disabled = false;
+                btn.textContent = '🔍 Ver Respuesta Cruda';
+            }
+        }
+
+        async function deteccionCompleta() {
+            const file = document.getElementById('detectionFile').files[0];
+            const pacienteId = document.getElementById('pacienteId').value || 'test';
+            const resultDiv = document.getElementById('detection-result');
+            const btn = document.getElementById('btn-deteccion');
+            
+            if (!file) {
+                resultDiv.innerHTML = '<div class="result error">❌ Por favor selecciona una imagen</div>';
+                return;
+            }
+            
+            resultDiv.innerHTML = '<div class="result warning">⏳ Ejecutando detección completa de hueso...</div>';
+            btn.disabled = true;
+            btn.textContent = '⏳ Detectando...';
+            
+            try {
+                const formData = new FormData();
+                formData.append('file', file);
+                formData.append('paciente_id', pacienteId);
+                
+                const response = await fetch('http://127.0.0.1:8000/api/detectar-hueso', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const resultado = await response.json();
+                
+                if (response.ok && resultado.success) {
+                    const tipoHueso = resultado.tipo_hueso;
+                    const nombreHueso = resultado.nombre_hueso;
+                    const confianza = resultado.confianza;
+                    const isDetected = tipoHueso !== 'no_detectado';
+                    
+                    if (isDetected) {
+                        let emoji = '🦴';
+                        switch(tipoHueso) {
+                            case 'hueso_femur':
+                                emoji = '🦵';
+                                break;
+                            case 'hueso_tibia_y_perone':
+                                emoji = '🦵';
+                                break;
+                            case 'hueso_humero':
+                                emoji = '💪';
+                                break;
+                            case 'hueso_radio_y_cubito':
+                                emoji = '💪';
+                                break;
+                        }
+                        
+                        resultDiv.innerHTML = `
+                            <div class="result success">
+                                <h4>✅ ¡Hueso Detectado Exitosamente!</h4>
+                                
+                                <div class="hueso-detectado">
+                                    <div class="hueso-title">${emoji} ${nombreHueso}</div>
+                                    <div class="confianza">Confianza: ${confianza}%</div>
+                                </div>
+                                
+                                <div class="stats">
+                                    <div class="stat-card">
+                                        <div class="stat-number">${resultado.total_predictions}</div>
+                                        <div class="stat-label">Predictions</div>
+                                    </div>
+                                    <div class="stat-card">
+                                        <div class="stat-number">${confianza}%</div>
+                                        <div class="stat-label">Confianza</div>
+                                    </div>
+                                    <div class="stat-card">
+                                        <div class="stat-number">${resultado.imagen_info.width}x${resultado.imagen_info.height}</div>
+                                        <div class="stat-label">Dimensiones</div>
+                                    </div>
+                                    <div class="stat-card">
+                                        <div class="stat-number">${(resultado.imagen_info.bytes/1024).toFixed(1)}KB</div>
+                                        <div class="stat-label">Tamaño</div>
+                                    </div>
+                                </div>
+                                
+                                <p><strong>📝 Mensaje:</strong> ${resultado.mensaje}</p>
+                                <p><strong>👤 Paciente:</strong> ${pacienteId}</p>
+                                
+                                <h4>🖼️ Imagen analizada:</h4>
+                                <img src="${resultado.imagen_url}" alt="Radiografía analizada">
+                                
+                                <details>
+                                    <summary>🎯 Ver detecciones procesadas</summary>
+                                    <pre>${JSON.stringify(resultado.detecciones, null, 2)}</pre>
+                                </details>
+                                
+                                <details>
+                                    <summary>📊 Ver resultado completo del workflow</summary>
+                                    <pre>${JSON.stringify(resultado.resultado_workflow, null, 2)}</pre>
+                                </details>
+                            </div>
+                        `;
+                    } else {
+                        resultDiv.innerHTML = `
+                            <div class="result warning">
+                                <h4>❓ No se detectó ningún hueso</h4>
+                                <p><strong>🤔 Posibles causas:</strong></p>
+                                <ul>
+                                    <li>La imagen no contiene una radiografía de extremidad</li>
+                                    <li>El hueso no está claramente visible en la imagen</li>
+                                    <li>La calidad de la imagen es insuficiente</li>
+                                    <li>El tipo de hueso no está en el modelo de entrenamiento</li>
+                                </ul>
+                                
+                                <p><strong>📝 Mensaje:</strong> ${resultado.mensaje}</p>
+                                <p><strong>🔢 Predictions encontradas:</strong> ${resultado.total_predictions}</p>
+                                
+                                <h4>🖼️ Imagen subida:</h4>
+                                <img src="${resultado.imagen_url}" alt="Radiografía">
+                                
+                                <details>
+                                    <summary>📊 Ver resultado completo del workflow</summary>
+                                    <pre>${JSON.stringify(resultado.resultado_workflow, null, 2)}</pre>
+                                </details>
+                                
+                                <div class="info" style="margin-top: 20px;">
+                                    <h4>💡 Sugerencias:</h4>
+                                    <ul>
+                                        <li>Usa una radiografía clara de extremidad (brazo o pierna)</li>
+                                        <li>Asegúrate de que el hueso sea uno de los tipos detectables</li>
+                                        <li>Verifica que la imagen tenga buena resolución</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        `;
+                    }
+                    
+                } else {
+                    throw new Error(resultado.detail || resultado.error || 'Error desconocido');
+                }
+                
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <div class="result error">
+                        <h4>❌ Error en la detección</h4>
+                        <p><strong>Error:</strong> ${error.message}</p>
+                        <p><strong>Verifica:</strong></p>
+                        <ul>
+                            <li>Que el servidor esté corriendo en localhost:8000</li>
+                            <li>Que todas las configuraciones estén correctas</li>
+                            <li>Que el archivo sea una imagen válida</li>
+                        </ul>
+                    </div>
+                `;
+            } finally {
+                btn.disabled = false;
+                btn.textContent = '🎯 Detectar Tipo de Hueso';
+            }
+        }
+
+        // Permitir arrastrar y soltar archivos
+        ['debugFile', 'detectionFile'].forEach(id => {
+            const fileInput = document.getElementById(id);
+            const uploadArea = fileInput.closest('.upload-area');
+            
+            if (uploadArea) {
+                ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                    uploadArea.addEventListener(eventName, preventDefaults, false);
+                });
+                
+                function preventDefaults(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                }
+                
+                ['dragenter', 'dragover'].forEach(eventName => {
+                    uploadArea.addEventListener(eventName, () => {
+                        uploadArea.style.borderColor = '#0056b3';
+                        uploadArea.style.background = '#e7f3ff';
+                    });
+                });
+                
+                ['dragleave', 'drop'].forEach(eventName => {
+                    uploadArea.addEventListener(eventName, () => {
+                        uploadArea.style.borderColor = '#007bff';
+                        uploadArea.style.background = '#f8f9ff';
+                    });
+                });
+                
+                uploadArea.addEventListener('drop', (e) => {
+                    const files = e.dataTransfer.files;
+                    if (files.length > 0) {
+                        fileInput.files = files;
+                    }
+                });
+            }
+        });
+    </script>
+
+    
+</body>
+</html>
